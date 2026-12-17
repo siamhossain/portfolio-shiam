@@ -1,16 +1,20 @@
+'use client';
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'font-awesome/css/font-awesome.min.css';
 import { useState } from 'react';
-import Headroom from 'react-headroom';
 import { staticData } from "../../data/staticData";
-import moon from "../../Static/icons/ic_moon.png";
-import sun from "../../Static/icons/ic_sun.png";
 import '../../Static/StyleSheets/global.css';
 import '../../Static/StyleSheets/header.css';
 import '../../Static/StyleSheets/headroom.css';
 import { useActiveSection } from "../../hooks/useActiveSection";
+import { useHeadroom } from "../../hooks/useHeadroom";
 import { useTheme } from "../../hooks/useTheme";
 import Sidebar from "../Sidebar/Sidebar";
+import Link from "next/link";
+
+const moon = "/icons/ic_moon.png";
+const sun = "/icons/ic_sun.png";
 
 const navLinks = [
     {id: "about", title: "About"},
@@ -26,17 +30,15 @@ const Header = () => {
     const {theme, toggleTheme} = useTheme();
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const activeSection = useActiveSection(navLinks.map((link) => link.id));
+    const {headerRef, state, height} = useHeadroom();
 
     return (
         <div>
-            <Headroom 
-                disableInlineStyles={true}
-                style={{
-                    WebkitTransition: 'all .5s ease-in-out',
-                    MozTransition: 'all .5s ease-in-out',
-                    OTransition: 'all .5s ease-in-out',
-                    transition: 'all .5s ease-in-out',
-                }}
+            <div className="headroom-wrapper" style={{height}}>
+            <div
+                ref={headerRef}
+                className={`headroom headroom--${state} ${state === 'unfixed' ? '' : 'headroom--scrolled'}`}
+                style={{transition: 'all .5s ease-in-out'}}
             >
                 <div className={`header-section`}>
                     <div className="container">
@@ -45,9 +47,9 @@ const Header = () => {
                                 <tbody>
                                 <tr>
                                     <td>
-                                        <a href="/">
+                                        <Link href="/">
                                             <div className="logo" aria-label="Shiam Hossain - home"><p>{header_section.logo_letter}</p></div>
-                                        </a>
+                                        </Link>
                                     </td>
                                     <td>
                                         <ul>
@@ -94,7 +96,8 @@ const Header = () => {
                         </nav>
                     </div>
                 </div>
-            </Headroom>
+            </div>
+            </div>
             <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)}/>
         </div>
     );

@@ -1,5 +1,3 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'font-awesome/css/font-awesome.min.css';
 import AboutSection from "../../Components/AboutSection/AboutSection";
 import AchievementsSection from "../../Components/AchievementsSection/AchievementsSection";
 import ContactForm from "../../Components/ContactForm/ContactForm";
@@ -9,31 +7,28 @@ import FooterSection from "../../Components/FooterSection/FooterSection";
 import Header from "../../Components/Header/Header";
 import HeroSection from "../../Components/HeroSection/HeroSection";
 import PortfolioSection from "../../Components/PortfolioSection/PortfolioSection";
+import RevealOnScroll from "../../Components/RevealOnScroll/RevealOnScroll";
 import ServicesSection from "../../Components/ServicesSection/ServicesSection";
 import SkillsSection from "../../Components/SkillsSection/SkillsSection";
 import StatsSection from "../../Components/StatsSection/StatsSection";
-import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
-import '../../Static/StyleSheets/global.css';
-import '../../Static/StyleSheets/header.css';
 
 const Home = () => {
-    useRevealOnScroll();
-
     return (
         <div>
+            <RevealOnScroll/>
             <Header/>
-            <HeroSection/>
-            <StatsSection/>
-            <AboutSection/>
-            <ExperienceSection/>
-            <SkillsSection/>
-            <PortfolioSection/>
-            <AchievementsSection/>
-            <EducationSection/>
-            <ServicesSection/>
-            {/* <TestimonialSection/> */}
-            <ContactForm/>
-            {/* <BlogSection/> */}
+            <main>
+                <HeroSection/>
+                <StatsSection/>
+                <AboutSection/>
+                <ExperienceSection/>
+                <SkillsSection/>
+                <PortfolioSection/>
+                <AchievementsSection/>
+                <EducationSection/>
+                <ServicesSection/>
+                <ContactForm/>
+            </main>
             <FooterSection/>
         </div>
     );

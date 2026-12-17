@@ -1,6 +1,8 @@
+'use client';
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'font-awesome/css/font-awesome.min.css';
-import { FormEvent, useState } from 'react';
+import { ChangeEvent, FormEvent, useState } from 'react';
 import { staticData } from "../../data/staticData";
 import '../../Static/StyleSheets/contact-form.css';
 import '../../Static/StyleSheets/enhancements.css';
@@ -17,7 +19,7 @@ const ContactForm = () => {
     const [status, setStatus] = useState<Status>('idle');
 
     const update = (field: keyof typeof form) =>
-        (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+        (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
             setForm({...form, [field]: event.target.value});
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {

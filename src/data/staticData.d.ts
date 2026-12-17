@@ -107,7 +107,6 @@ export interface StaticData {
         section_title: string,
         data: string[],
     },
-    testimonial_section: any,
     contact_section: {
         section_title: string,
         sub_title?: string,
@@ -116,7 +115,6 @@ export interface StaticData {
         email: string[],
         location: string[],
     },
-    blog_section: any,
 
     footer_section: {
         topCard?: {

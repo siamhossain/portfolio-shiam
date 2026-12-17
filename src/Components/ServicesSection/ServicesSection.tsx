@@ -1,10 +1,13 @@
+'use client';
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'font-awesome/css/font-awesome.min.css';
 import React from 'react';
 import { staticData } from "../../data/staticData";
-import explore from '../../Static/icons/ic_explore.png';
 import '../../Static/StyleSheets/global.css';
 import '../../Static/StyleSheets/services.css';
+
+const explore = "/icons/ic_explore.png";
 
 
 const ServicesSection = () => {

@@ -1,9 +1,10 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'font-awesome/css/font-awesome.min.css';
 import { staticData } from "../../data/staticData";
-import resume from "../../Static/pdf/resume_shiam.pdf";
 import '../../Static/StyleSheets/about-section.css';
 import '../../Static/StyleSheets/global.css';
+
+const resume = "/Shiam_Hossain_Resume.pdf";
 
 const AboutSection = () => {
     const {about_section} = staticData;

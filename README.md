@@ -1,46 +1,58 @@
-# Getting Started with Create React App
+# Shiam Hossain — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio of Shiam Hossain, Full-Stack Developer (React, Next.js, TypeScript, Node.js).
 
-## Available Scripts
+Live: https://shiam-hossain.vercel.app
 
-In the project directory, you can run:
+## Tech stack
 
-### `npm start`
+- **Next.js 16** (App Router) with static export — the whole site is pre-rendered to HTML
+- **React 19** + **TypeScript**
+- **Bootstrap 5** grid, hand-written CSS with light and dark themes
+- **Vitest** + **React Testing Library** for tests, **ESLint** (`eslint-config-next`)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Getting started
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
-### `npm test`
+| Command           | What it does                                   |
+| ----------------- | ---------------------------------------------- |
+| `npm run dev`     | Start the dev server (`npm start` does the same) |
+| `npm run build`   | Build the static site into `out/`              |
+| `npm run preview` | Serve the built `out/` folder locally          |
+| `npm test`        | Run the tests once                             |
+| `npm run lint`    | Lint the project                               |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Editing content
 
-### `npm run build`
+Almost all text lives in [`src/data/staticData.ts`](src/data/staticData.ts):
+hero text, stats, about, experience, skills, projects, achievements, education,
+services, contact details and social links.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Contact form:** create a free form at [formspree.io](https://formspree.io) and put its ID
+  in `contact_section.formspree_id`. Until then the form opens the visitor's email app.
+- **Resume:** replace `public/Shiam_Hossain_Resume.pdf`.
+- **Images:** project screenshots, logos and skill icons are in `public/images/`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+  app/          Next.js layout (metadata, theme script) and page
+  views/Home/   The home page and its tests
+  Components/   One folder per section
+  hooks/        Theme, header, active-section and scroll-reveal hooks
+  data/         Site content and its types
+  Static/       Fonts and stylesheets
+public/         Images, icons and the resume PDF
+```
 
-### `npm run eject`
+**Styles:** components load the `.css` files in `src/Static/StyleSheets/`. Each has a `.scss`
+source next to it — if you change one, update the other to match.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Deployment
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Deployed on Vercel (`vercel.json` sets the Next.js framework). Pushing to `main` deploys.

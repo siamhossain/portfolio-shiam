@@ -1,11 +1,14 @@
+'use client';
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'font-awesome/css/font-awesome.min.css';
 import { staticData } from "../../data/staticData";
-import scrollDown from "../../Static/icons/ic_scroll_down.png";
-import resume from "../../Static/pdf/resume_shiam.pdf";
 import '../../Static/StyleSheets/download-btn.css';
 import '../../Static/StyleSheets/global.css';
 import '../../Static/StyleSheets/hero-section.css';
+
+const scrollDown = "/icons/ic_scroll_down.png";
+const resume = "/Shiam_Hossain_Resume.pdf";
 
 
 

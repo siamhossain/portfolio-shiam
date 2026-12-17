@@ -4,6 +4,7 @@ import React from 'react';
 import { staticData } from '../../data/staticData';
 import '../../Static/StyleSheets/footer.css';
 import '../../Static/StyleSheets/global.css';
+import Link from "next/link";
 
 const FooterSection = () => {
     const {footer_section, social_links} = staticData;
@@ -31,13 +32,13 @@ const FooterSection = () => {
                         <div className="row">
                             <div className="col-xs-12 col-sm-6 col-md-3 col-xl-3 col-xxl-3">
                                 <div className="footer-logo">
-                                    <a href="/">
+                                    <Link href="/">
                                         <div className="logo">
                                             <p>
                                                 {footer_section?.logo_letter}
                                             </p>
                                         </div>
-                                    </a>
+                                    </Link>
 
                                     {footer_section?.description && (
                                         <p>{footer_section?.description}</p>

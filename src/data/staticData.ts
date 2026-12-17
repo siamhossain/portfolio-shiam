@@ -1,45 +1,43 @@
 
-import AppDevelopment from '../Static/icons/App-Development.png';
-import WebDevelopment from '../Static/icons/Web-Development.png';
-import eDorpon from '../Static/images/logos/eDorpon.jpg';
-import joomShaper from '../Static/images/logos/joomShaper.png';
-import radiusTheme from '../Static/images/logos/radiusTheme.png';
-
-import foodymatImg from "../Static/images/projects/foodymat.jpg";
-import jobsphereImg from "../Static/images/projects/jobsphere.jpg";
-import peopleosImg from "../Static/images/projects/peopleos.jpg";
-
-import antdesignIcon from "../Static/images/Skills/antdesign-original.svg";
-import bootstrapIcon from "../Static/images/Skills/bootstrap-original.svg";
-import css3Icon from "../Static/images/Skills/css3-original.svg";
-import expressIcon from "../Static/images/Skills/express-original.svg";
-import figmaIcon from "../Static/images/Skills/figma-original.svg";
-import firebaseIcon from "../Static/images/Skills/firebase-original.svg";
-import gitIcon from "../Static/images/Skills/git-original.svg";
-import githubIcon from "../Static/images/Skills/github-original.svg";
-import html5Icon from "../Static/images/Skills/html5-original.svg";
-import javascriptIcon from "../Static/images/Skills/javascript-original.svg";
-import materialuiIcon from "../Static/images/Skills/materialui-original.svg";
-import mongodbIcon from "../Static/images/Skills/mongodb-original.svg";
-import mysqlIcon from "../Static/images/Skills/mysql-original.svg";
-import nextjsIcon from "../Static/images/Skills/nextjs-original.svg";
-import nodejsIcon from "../Static/images/Skills/nodejs-original.svg";
-import phpIcon from "../Static/images/Skills/php-original.svg";
-import postgresqlIcon from "../Static/images/Skills/postgresql-original.svg";
-import postmanIcon from "../Static/images/Skills/postman-original.svg";
-import prismaIcon from "../Static/images/Skills/prisma-original.svg";
-import reactIcon from "../Static/images/Skills/react-original.svg";
-import sassIcon from "../Static/images/Skills/sass-original.svg";
-import tailwindIcon from "../Static/images/Skills/tailwindcss-original.svg";
-import typescriptIcon from "../Static/images/Skills/typescript-original.svg";
-import vercelIcon from "../Static/images/Skills/vercel-original.svg";
-import viteIcon from "../Static/images/Skills/vitejs-original.svg";
-import vitestIcon from "../Static/images/Skills/vitest-original.svg";
-import woocommerceIcon from "../Static/images/Skills/woocommerce-original.svg";
-import wordpressIcon from "../Static/images/Skills/wordpress-original.svg";
-import zustandIcon from "../Static/images/Skills/zustand-original.svg";
-
 import { StaticData } from './staticData.d';
+
+const AppDevelopment = "/icons/App-Development.png";
+const WebDevelopment = "/icons/Web-Development.png";
+const eDorpon = "/images/logos/eDorpon.jpg";
+const joomShaper = "/images/logos/joomShaper.png";
+const radiusTheme = "/images/logos/radiusTheme.png";
+const foodymatImg = "/images/projects/foodymat.jpg";
+const jobsphereImg = "/images/projects/jobsphere.jpg";
+const peopleosImg = "/images/projects/peopleos.jpg";
+const antdesignIcon = "/images/skills/antdesign-original.svg";
+const bootstrapIcon = "/images/skills/bootstrap-original.svg";
+const css3Icon = "/images/skills/css3-original.svg";
+const expressIcon = "/images/skills/express-original.svg";
+const figmaIcon = "/images/skills/figma-original.svg";
+const firebaseIcon = "/images/skills/firebase-original.svg";
+const gitIcon = "/images/skills/git-original.svg";
+const githubIcon = "/images/skills/github-original.svg";
+const html5Icon = "/images/skills/html5-original.svg";
+const javascriptIcon = "/images/skills/javascript-original.svg";
+const materialuiIcon = "/images/skills/materialui-original.svg";
+const mongodbIcon = "/images/skills/mongodb-original.svg";
+const mysqlIcon = "/images/skills/mysql-original.svg";
+const nextjsIcon = "/images/skills/nextjs-original.svg";
+const nodejsIcon = "/images/skills/nodejs-original.svg";
+const phpIcon = "/images/skills/php-original.svg";
+const postgresqlIcon = "/images/skills/postgresql-original.svg";
+const postmanIcon = "/images/skills/postman-original.svg";
+const prismaIcon = "/images/skills/prisma-original.svg";
+const reactIcon = "/images/skills/react-original.svg";
+const sassIcon = "/images/skills/sass-original.svg";
+const tailwindIcon = "/images/skills/tailwindcss-original.svg";
+const typescriptIcon = "/images/skills/typescript-original.svg";
+const vercelIcon = "/images/skills/vercel-original.svg";
+const viteIcon = "/images/skills/vitejs-original.svg";
+const vitestIcon = "/images/skills/vitest-original.svg";
+const woocommerceIcon = "/images/skills/woocommerce-original.svg";
+const wordpressIcon = "/images/skills/wordpress-original.svg";
+const zustandIcon = "/images/skills/zustand-original.svg";
 
 /*
  * Skill item fields:
@@ -613,11 +611,6 @@ const staticData: StaticData = {
         ],
     },
 
-    testimonial_section: {
-        section_title: "Testimonial",
-        data: [],
-    },
-
     contact_section: {
         section_title: "Get in Touch",
         // Create a free form at https://formspree.io and paste its ID here (e.g. "xyzabcd").
@@ -633,12 +626,6 @@ const staticData: StaticData = {
         location: [
             "Dhaka, Bangladesh",
         ],
-    },
-
-    blog_section: {
-        section_title: "My Blogs",
-        sub_title: "",
-        data: [],
     },
 
     footer_section: {

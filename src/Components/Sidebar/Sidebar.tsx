@@ -4,6 +4,7 @@ import { staticData } from "../../data/staticData";
 import '../../Static/StyleSheets/global.css';
 import '../../Static/StyleSheets/header.css';
 import '../../Static/StyleSheets/sidebar.css';
+import Link from "next/link";
 
 const menuLinks = [
     { href: "#about", title: "About" },
@@ -28,9 +29,9 @@ const Sidebar = ({open, onClose}: SidebarProps) => {
                 <div className="sidebar">
                     <div className="sidebar-header">
 
-                        <a href="/" onClick={onClose}>
+                        <Link href="/" onClick={onClose}>
                             <span>{header_section.logo_letter}</span>
-                        </a>
+                        </Link>
 
                         <button type="button" className="close icon-button" onClick={onClose} aria-label="Close menu">
                             <i className="fa fa-times" aria-hidden="true"></i>
