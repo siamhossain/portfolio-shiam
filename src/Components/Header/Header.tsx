@@ -1,6 +1,6 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'font-awesome/css/font-awesome.min.css';
-import { useEffect } from 'react';
+import { useState } from 'react';
 import Headroom from 'react-headroom';
 import { staticData } from "../../data/staticData";
 import moon from "../../Static/icons/ic_moon.png";
@@ -8,38 +8,13 @@ import sun from "../../Static/icons/ic_sun.png";
 import '../../Static/StyleSheets/global.css';
 import '../../Static/StyleSheets/header.css';
 import '../../Static/StyleSheets/headroom.css';
+import { useTheme } from "../../hooks/useTheme";
 import Sidebar from "../Sidebar/Sidebar";
 
-
-
 const Header = () => {
-
     const {header_section} = staticData;
-
-    useEffect(() => {
-        // apply dark theme is set
-        if ((window as any).isDarkTheme()) {
-            (window as any).toggleTheme("dark");
-        }
-
-        // populate the theme switcher icon
-        (window as any).populateThemeSwitcherIcon();
-
-        const themeButton = document.querySelector('[data-toggle="theme"]');
-
-        if (themeButton) {
-            themeButton.addEventListener('click', function () {
-                (window as any).toggleTheme();
-            });
-        }
-
-        document.querySelectorAll('[data-toggle="sidebar-menu"]').forEach(function (element) {
-            element.addEventListener('click', function () {
-                (window as any).toggleSidebarMenu();
-            });
-        });
-
-    }, [])
+    const {theme, toggleTheme} = useTheme();
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     return (
         <div>
@@ -78,13 +53,23 @@ const Header = () => {
                                             <div>
                                                 <a href="#contact" className='button'>Hire Me</a>
                                             </div>
-                                            <div className="theme-toggle" data-toggle="theme">
-                                                <img src={moon} alt="Switch to dark theme" data-theme-icon="moon"/>
-                                                <img src={sun} alt="Switch to light theme" data-theme-icon="sun"/>
-                                            </div>
-                                            <div className="menu-icon" data-toggle="sidebar-menu">
-                                                <i className="fa fa-bars"></i>
-                                            </div>
+                                            <button
+                                                type="button"
+                                                className="theme-toggle icon-button"
+                                                onClick={toggleTheme}
+                                                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                                            >
+                                                <img src={theme === 'dark' ? sun : moon} alt="" aria-hidden="true"/>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="menu-icon icon-button"
+                                                onClick={() => setSidebarOpen(true)}
+                                                aria-label="Open menu"
+                                                aria-expanded={sidebarOpen}
+                                            >
+                                                <i className="fa fa-bars" aria-hidden="true"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
@@ -94,7 +79,7 @@ const Header = () => {
                     </div>
                 </div>
             </Headroom>
-            <Sidebar/>
+            <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)}/>
         </div>
     );
 };

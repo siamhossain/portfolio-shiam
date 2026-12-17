@@ -31,6 +31,14 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>Shiam Hossain — Full-Stack Developer | React & Next.js</title>
+    <!-- Apply the saved theme before the page renders (prevents a light-theme flash) -->
+    <script>
+      try {
+        if (localStorage.getItem('dark_theme') === '1') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -46,6 +54,5 @@
       To create a production bundle, use `npm run build` or `yarn build`.
     -->
 
-  <script src="%PUBLIC_URL%/assets/js/portfolio.js"></script>
   </body>
 </html>

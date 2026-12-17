@@ -14,45 +14,48 @@ const menuLinks = [
     { href: "#contact", title: "Contact" },
 ];
 
-const Sidebar = () => {
+interface SidebarProps {
+    open: boolean,
+    onClose: () => void,
+}
+
+const Sidebar = ({open, onClose}: SidebarProps) => {
     const {header_section} = staticData;
 
-    // Elements with data-toggle="sidebar-menu" close the sidebar on click
-    // (the listener is attached in Header.tsx).
     return (
         <div>
-            <div className="sidebar-container">
+            <div className={`sidebar-container ${open ? "open" : ""}`}>
                 <div className="sidebar">
                     <div className="sidebar-header">
 
-                        <a href="/">
+                        <a href="/" onClick={onClose}>
                             <span>{header_section.logo_letter}</span>
                         </a>
 
-                        <div className="close" data-toggle="sidebar-menu" aria-label="Close menu">
+                        <button type="button" className="close icon-button" onClick={onClose} aria-label="Close menu">
                             <i className="fa fa-times" aria-hidden="true"></i>
-                        </div>
+                        </button>
                     </div>
                     <div className="menu">
                         <ul>
                             {menuLinks.map((link) => (
                                 <li key={link.href}>
-                                    <a href={link.href} data-toggle="sidebar-menu">{link.title}</a>
+                                    <a href={link.href} onClick={onClose}>{link.title}</a>
                                 </li>
                             ))}
                         </ul>
                     </div>
                     <div className="hire-btn">
                         <button
-                            data-toggle="sidebar-menu"
-                            onClick={() => { window.location.hash = "contact"; }}
+                            type="button"
+                            onClick={() => { onClose(); window.location.hash = "contact"; }}
                         >
                             Hire Me
                         </button>
                     </div>
                 </div>
 
-                <div className="sidebar-overlay" data-toggle="sidebar-menu"></div>
+                <div className="sidebar-overlay" onClick={onClose} aria-hidden="true"></div>
             </div>
         </div>
     );
