@@ -38,3 +38,12 @@ test('mobile menu opens and closes', () => {
   userEvent.click(screen.getByRole('button', { name: /close menu/i }));
   expect(sidebar).not.toHaveClass('open');
 });
+
+test('contact form falls back to the email app when no Formspree ID is set', () => {
+  render(<App />);
+  userEvent.type(screen.getByLabelText(/your name/i), 'Recruiter');
+  userEvent.type(screen.getByLabelText(/your email/i), 'recruiter@example.com');
+  userEvent.type(screen.getByLabelText(/message/i), 'We would like to talk.');
+  userEvent.click(screen.getByRole('button', { name: /send message/i }));
+  expect(screen.getByText(/email app should open/i)).toBeInTheDocument();
+});

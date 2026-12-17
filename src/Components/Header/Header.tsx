@@ -8,13 +8,24 @@ import sun from "../../Static/icons/ic_sun.png";
 import '../../Static/StyleSheets/global.css';
 import '../../Static/StyleSheets/header.css';
 import '../../Static/StyleSheets/headroom.css';
+import { useActiveSection } from "../../hooks/useActiveSection";
 import { useTheme } from "../../hooks/useTheme";
 import Sidebar from "../Sidebar/Sidebar";
+
+const navLinks = [
+    {id: "about", title: "About"},
+    {id: "experience", title: "Experience"},
+    {id: "skills", title: "Skills"},
+    {id: "portfolio", title: "Portfolio"},
+    {id: "services", title: "Services"},
+    {id: "contact", title: "Contact"},
+];
 
 const Header = () => {
     const {header_section} = staticData;
     const {theme, toggleTheme} = useTheme();
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const activeSection = useActiveSection(navLinks.map((link) => link.id));
 
     return (
         <div>
@@ -40,12 +51,17 @@ const Header = () => {
                                     </td>
                                     <td>
                                         <ul>
-                                            <li><a href="#about">About</a></li>
-                                            <li><a href="#experience">Experience</a></li>
-                                            <li><a href="#skills">Skills</a></li>
-                                            <li><a href="#portfolio">Portfolio</a></li>
-                                            <li><a href="#services">Services</a></li>
-                                            <li><a href="#contact">Contact</a></li>
+                                            {navLinks.map((link) => (
+                                                <li key={link.id}>
+                                                    <a
+                                                        href={`#${link.id}`}
+                                                        className={activeSection === link.id ? "active" : ""}
+                                                        aria-current={activeSection === link.id ? "location" : undefined}
+                                                    >
+                                                        {link.title}
+                                                    </a>
+                                                </li>
+                                            ))}
                                         </ul>
                                     </td>
                                     <td>

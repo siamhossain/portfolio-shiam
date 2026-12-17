@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { staticData } from "../../data/staticData";
 import '../../Static/StyleSheets/global.css';
 import '../../Static/StyleSheets/portfolio-section.css';
+import '../../Static/StyleSheets/enhancements.css';
 
 const PortfolioSection = () => {
     const {portfolio_section} = staticData;
@@ -37,51 +38,51 @@ const PortfolioSection = () => {
                     {categories.filter((category) => activeKey === "all" || category.key === activeKey).map((category) => (
                         <div className="tab show" key={category.key}>
                             <div className="row portfolio-cards-container">
-                                {category.items.map((item, itemIndex) => (
-                                    <div className="col-xs-12 col-sm-12 col-md-12 col-lg-4" key={itemIndex}>
-                                        <div className="portfolio-card">
-                                            {item.image && (
-                                                <a href={item.portfolioLink} target="_blank" rel="noopener noreferrer" className="project-thumb" tabIndex={-1}>
-                                                    <img src={item.image} alt={`${item.name} screenshot`} loading="lazy" />
-                                                </a>
+                                {category.items.map((item, itemIndex) => {
+                                    const featured = category.key === "featured";
+                                    return (
+                                    <div className={`col-12 col-md-6 d-flex ${featured ? "featured-col" : "col-lg-4"}`} key={itemIndex}>
+                                        <div className={`portfolio-card ${featured ? "featured" : "compact"}`}>
+                                            {featured && (
+                                                item.image ? (
+                                                    <a href={item.portfolioLink} target="_blank" rel="noopener noreferrer" className="project-thumb" tabIndex={-1} aria-hidden="true">
+                                                        <img src={item.image} alt="" loading="lazy" />
+                                                    </a>
+                                                ) : (
+                                                    <div className="project-thumb project-thumb-placeholder" aria-hidden="true">
+                                                        <span>{item.name}</span>
+                                                    </div>
+                                                )
                                             )}
                                             <h3 className='title'>
                                                 <a href={item.portfolioLink} className='title-link' target="_blank" rel="noopener noreferrer">{item.name}</a>
                                             </h3>
                                             <p className='description'>{item.description}</p>
 
-                                            <div className="project-link-wrap">
-                                                <ul className="link-list">
-                                                    {item.githubLink && (
-                                                        <li className='link'>
-                                                            <a href={item.githubLink} target="_blank" rel="noopener noreferrer" title="Source code on GitHub" aria-label={`${item.name} source code on GitHub`}>
-                                                                <i className="fa fa-github" aria-hidden="true"></i>
-                                                            </a>
-                                                        </li>
-                                                    )}
-                                                    {item.portfolioLink && (
-                                                        <li className='link'>
-                                                            <a href={item.portfolioLink} target="_blank" rel="noopener noreferrer" title="Visit Site" aria-label={`Visit ${item.name} live site`}>
-                                                                <i className="fa fa-external-link-square" aria-hidden="true"></i>
-                                                            </a>
-                                                        </li>
-                                                    )}
-                                                </ul>
-                                            </div>
+                                            <ul className="technology-list" aria-label="Technologies used">
+                                                {item?.technologies?.map((technology) => (
+                                                    <li className='technology' key={technology.name}>
+                                                        {technology.name}
+                                                    </li>
+                                                ))}
+                                            </ul>
 
-                                            <div className="project-technology-wrap">
-                                                <ul className="technology-list">
-                                                    <label htmlFor="">Tech: </label>
-                                                    {item?.technologies?.map((technology, technologyIndex) =>( 
-                                                        <li className='technology' key={technologyIndex}>
-                                                            {technology.name}
-                                                        </li>
-                                                    ))}
-                                                </ul>
+                                            <div className="project-actions">
+                                                {item.portfolioLink && (
+                                                    <a href={item.portfolioLink} target="_blank" rel="noopener noreferrer" className="project-btn primary" aria-label={`${item.name} live demo`}>
+                                                        <i className="fa fa-external-link" aria-hidden="true"></i> Live Demo
+                                                    </a>
+                                                )}
+                                                {item.githubLink && (
+                                                    <a href={item.githubLink} target="_blank" rel="noopener noreferrer" className="project-btn" aria-label={`${item.name} source code on GitHub`}>
+                                                        <i className="fa fa-github" aria-hidden="true"></i> Source Code
+                                                    </a>
+                                                )}
                                             </div>
                                         </div>
                                     </div>
-                                ))}
+                                    );
+                                })}
                             </div>
                         </div>
                     ))}

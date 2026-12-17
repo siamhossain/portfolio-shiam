@@ -50,10 +50,10 @@
   --blog-section-card-background-color: #ffffff;
   --blog-section-card-text-title-color: #02052b;
   --card-bg-color: #f2eeee;
-  --experience-year-color: #810060;
-  --experience-title-color: #6939ca;
+  --experience-year-color: #00833a;
+  --experience-title-color: #202334;
   --project-link-color: hsl(297deg 47% 18% / 85%);
-  --education-cap-color: purple;
+  --education-cap-color: #00833a;
 }
 
 .dark {
@@ -84,8 +84,8 @@
   --contact-form-input-border-color: #43444e;
   --contact-form-box-shadow: 0px 9px 47.31px 9.69px rgba(104, 104, 104, 0.04);
   --card-bg-color: #202334;
-  --experience-year-color: #0b92ff;
+  --experience-year-color: #00cf5d;
   --experience-title-color: #ffffff;
   --project-link-color: hsla(0,0%,100%,.85);
-  --education-cap-color: #0b92ff;
+  --education-cap-color: #00cf5d;
 }/*# sourceMappingURL=theme.css.map */

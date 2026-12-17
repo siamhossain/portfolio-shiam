@@ -39,8 +39,13 @@ export interface StaticData {
         name: string,
         title: string,
         designations: string[],
+        open_to_work?: string,
         sub_title: string,
     },
+    stats_section: {
+        value: string,
+        label: string,
+    }[],
     about_section: {
         section_title: string,
         description: string,
@@ -106,6 +111,7 @@ export interface StaticData {
     contact_section: {
         section_title: string,
         sub_title?: string,
+        formspree_id?: string,
         phone: string[],
         email: string[],
         location: string[],

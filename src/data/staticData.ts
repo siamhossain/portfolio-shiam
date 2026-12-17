@@ -57,8 +57,18 @@ const staticData: StaticData = {
         name: "Hello! I'm",
         title: "Shiam Hossain",
         designations: ["Full-Stack Developer", "React & Next.js", "Frontend Engineer"],
+        // Badge above the name. Set to "" to hide it.
+        open_to_work: "Open to work · Full-time & Remote",
         sub_title: "I build fast, accessible React and Next.js applications — from reusable component libraries to secure, well-tested full-stack products. 5+ years of shipping commercial software.",
     },
+
+    // Numbers shown in the strip under the hero. Edit or remove freely.
+    stats_section: [
+        { value: "5+", label: "Years of experience" },
+        { value: "10+", label: "Commercial products shipped" },
+        { value: "3", label: "Full-stack apps live" },
+        { value: "110", label: "Automated tests in one project" },
+    ],
 
     about_section: {
         section_title: "About Me",
@@ -500,9 +510,9 @@ const staticData: StaticData = {
                     ],
                 },
                 {
-                    key: "javascript",
+                    key: "basic",
                     initial: false,
-                    title: "JavaScript",
+                    title: "Basic JS",
                     items: [
                         {
                             name: "Todo List",
@@ -610,6 +620,9 @@ const staticData: StaticData = {
 
     contact_section: {
         section_title: "Get in Touch",
+        // Create a free form at https://formspree.io and paste its ID here (e.g. "xyzabcd").
+        // While empty, the form opens the visitor's email app with the message filled in.
+        formspree_id: "",
         sub_title: "Have a role, project or idea in mind? I'd love to hear about it.",
         phone: [
             "(+88) 01521 205615",

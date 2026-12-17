@@ -26,6 +26,12 @@ const HeroSection = () => {
                         <div className="col-xs-12 col-sm-12 col-md-5 col-lg-5">
                             <div className="content-container">
                                 <div className="content">
+                                    {short_introduction.open_to_work && (
+                                        <span className="open-to-work-badge">
+                                            <span className="pulse-dot" aria-hidden="true"></span>
+                                            {short_introduction.open_to_work}
+                                        </span>
+                                    )}
                                     <h6 className="person-name">{short_introduction.name}</h6>
                                     <h1 className="title-text">{short_introduction.title}</h1>
                                     <div className="designation-list-wrap">
@@ -36,7 +42,10 @@ const HeroSection = () => {
                                         </ul>
                                     </div>
                                     <p className="subtitle-text">{short_introduction.sub_title}</p>
-                                    <div className="download-btn">
+                                    <div className="download-btn hero-actions">
+                                        <a href="#portfolio" className="view-projects-btn">
+                                            View Projects
+                                        </a>
                                         <a href={resume} download='Shiam_Hossain_Resume.pdf' className='cv-download-btn' >
                                             <i className="fa fa-download" aria-hidden="true"></i>
                                             Get Resume
