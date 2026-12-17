@@ -140,4 +140,10 @@
   }
 }
 
-/*About-Section End*//*# sourceMappingURL=about-section.css.map */
+/*About-Section End*/
+
+/* Phase 1 additions */
+.about-section .about-text-content .description {
+  margin-bottom: 1rem;
+}
+/*# sourceMappingURL=about-section.css.map */

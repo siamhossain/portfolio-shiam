@@ -313,3 +313,21 @@
 }
 
 /* Hero-section End */
+
+/* Phase 1 additions */
+.hero-section .content-container .content .subtitle-text {
+  display: block;
+  max-width: 460px;
+  margin: 12px 0 22px;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.6;
+  color: var(--description-color);
+}
+@media only screen and (max-width: 767px) {
+  .hero-section .content-container .content .subtitle-text {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 14px;
+  }
+}

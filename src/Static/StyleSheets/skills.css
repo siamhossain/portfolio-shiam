@@ -216,4 +216,15 @@
   display: none;
 }
 
-/* Skills-section End *//*# sourceMappingURL=skills.css.map */
+/* Skills-section End */
+
+/* Phase 1 additions */
+.skill-section .skill-tab-content .item .icon i {
+  font-size: 26px;
+  line-height: 30px;
+  color: #00cf5d;
+}
+.dark .skill-section .skill-tab-content .item .icon img.invert-on-dark {
+  filter: invert(1);
+}
+/*# sourceMappingURL=skills.css.map */

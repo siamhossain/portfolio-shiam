@@ -11,13 +11,13 @@ const EducationSection = () => {
     return (
         <React.Fragment>
             {education_section?.data && education_section?.data?.length > 0 && (
-                <div className="education-section section-padding">
+                <div className="education-section section-padding" id="education">
                     <div className="container responsive-container">
                         <div className="section-title">
                             <h1>{education_section.section_title}</h1>
                         </div>
                         <div className="row">
-                            {education_section?.data?.map((item: any, index: number) => (
+                            {education_section?.data?.map((item, index) => (
                                 <div className="col-xs-12 col-sm-12 col-md-12 col-lg-6" key={index}>
                                     <div className="education-card">
                                         <div className="education-card-logo">

@@ -39,7 +39,7 @@ const Header = () => {
             });
         });
 
-    })
+    }, [])
 
     return (
         <div>
@@ -56,31 +56,31 @@ const Header = () => {
                     <div className="container">
                         <nav>
                             <table>
+                                <tbody>
                                 <tr>
                                     <td>
                                         <a href="/">
-                                            <div className="logo"><p>{header_section.logo_letter}</p></div>
+                                            <div className="logo" aria-label="Shiam Hossain - home"><p>{header_section.logo_letter}</p></div>
                                         </a>
                                     </td>
                                     <td>
                                         <ul>
-                                            <li><a href="/" className="active">Home</a></li>
-                                            <li><a href="#about">About Me</a></li>
-                                            <li><a href="#services">Services</a></li>
+                                            <li><a href="#about">About</a></li>
+                                            <li><a href="#experience">Experience</a></li>
+                                            <li><a href="#skills">Skills</a></li>
                                             <li><a href="#portfolio">Portfolio</a></li>
-                                            <li><a href="#testimonial">Testimonial</a></li>
-                                            <li><a href="#blog">Blog</a></li>
+                                            <li><a href="#services">Services</a></li>
+                                            <li><a href="#contact">Contact</a></li>
                                         </ul>
                                     </td>
                                     <td>
                                         <div className="wrapper">
                                             <div>
-                                                {/* <button id="#contact">Hire Me</button> */}
                                                 <a href="#contact" className='button'>Hire Me</a>
                                             </div>
                                             <div className="theme-toggle" data-toggle="theme">
-                                                <img src={moon} alt="" data-theme-icon="moon"/>
-                                                <img src={sun} alt="" data-theme-icon="sun"/>
+                                                <img src={moon} alt="Switch to dark theme" data-theme-icon="moon"/>
+                                                <img src={sun} alt="Switch to light theme" data-theme-icon="sun"/>
                                             </div>
                                             <div className="menu-icon" data-toggle="sidebar-menu">
                                                 <i className="fa fa-bars"></i>
@@ -88,6 +88,7 @@ const Header = () => {
                                         </div>
                                     </td>
                                 </tr>
+                                </tbody>
                             </table>
                         </nav>
                     </div>

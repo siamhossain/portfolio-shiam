@@ -170,5 +170,17 @@
   }
 }
 
-
-
+/* Phase 1 additions */
+.contact-section .contact-subtitle {
+  font-family: "Inter-Regular";
+  font-size: 16px;
+  color: var(--description-color);
+  margin-bottom: 30px;
+}
+.contact-section .info-details h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+.contact-section .info-details h4 a:hover {
+  color: #00cf5d;
+}

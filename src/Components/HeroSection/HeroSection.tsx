@@ -1,4 +1,3 @@
-
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'font-awesome/css/font-awesome.min.css';
 import { staticData } from "../../data/staticData";
@@ -11,7 +10,7 @@ import '../../Static/StyleSheets/hero-section.css';
 
 
 const HeroSection = () => {
-    const {short_introduction} = staticData;
+    const {short_introduction, social_links} = staticData;
     return (
         <div>
             <div className="hero-section">
@@ -31,14 +30,14 @@ const HeroSection = () => {
                                     <h1 className="title-text">{short_introduction.title}</h1>
                                     <div className="designation-list-wrap">
                                         <ul className="designation-list justify-content-center justify-content-md-start">
-                                            <li className='designation-list-item'>Web Developer</li>
-                                            <li className='designation-list-item'>Programmer</li>
-                                            <li className='designation-list-item'>Software Engineer</li>
+                                            {short_introduction.designations.map((designation) => (
+                                                <li className='designation-list-item' key={designation}>{designation}</li>
+                                            ))}
                                         </ul>
                                     </div>
                                     <p className="subtitle-text">{short_introduction.sub_title}</p>
                                     <div className="download-btn">
-                                        <a href={resume} download='resume' className='cv-download-btn' >
+                                        <a href={resume} download='Shiam_Hossain_Resume.pdf' className='cv-download-btn' >
                                             <i className="fa fa-download" aria-hidden="true"></i>
                                             Get Resume
                                         </a>
@@ -46,7 +45,7 @@ const HeroSection = () => {
                                     <div className="scroll-down-wrapper">
                                         <a href="#about">
                                             <div className="scroll-icon">
-                                                <img src={scrollDown} alt=""/>
+                                                <img src={scrollDown} alt="" aria-hidden="true"/>
                                             </div>
                                             <div className="scroll-text">
                                                 <h6>Scroll Down</h6>
@@ -60,26 +59,17 @@ const HeroSection = () => {
                             <div className="social-container">
                                 <div className="social-link">
                                     <ul>
-                                        <li>
-                                            <a href="https://github.com/siamhossain" target="blank">
-                                                <i className="fa fa-github" aria-hidden="true"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="https://www.linkedin.com/in/shiam-hossain" target="blank">
-                                                <i className="fa fa-linkedin" aria-hidden="true"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="https://www.facebook.com/siam.cse" target="blank">
-                                                <i className="fa fa-facebook-f"></i>
-                                            </a>
-                                        </li>
-                                        <li><a href=""><i className="fa fa-twitter"></i></a></li>
+                                        {Object.values(social_links).map((link) => link?.href && (
+                                            <li key={link.href}>
+                                                <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.title}>
+                                                    <i className={`fa ${link.icon}`} aria-hidden="true"></i>
+                                                </a>
+                                            </li>
+                                        ))}
                                     </ul>
                                 </div>
                                 <div className="button">
-                                    <button>
+                                    <button onClick={() => window.open(social_links.linkedin?.href, "_blank", "noopener,noreferrer")}>
                                         Follow Me <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
                                     </button>
                                 </div>

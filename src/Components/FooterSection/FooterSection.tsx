@@ -47,10 +47,13 @@ const FooterSection = () => {
                                     <ul>
                                         {footer_section?.showSocialIcons && (
                                             <React.Fragment>
-                                            <li><a href={social_links?.linkedin?.href}><i className="fa fa-linkedin"></i></a></li>
-                                            <li><a href={social_links?.github?.href}><i className="fa fa-github"></i></a></li>
-                                            <li><a href={social_links?.facebook?.href} target="blank"><i className="fa fa-facebook-f"></i></a></li>
-                                            <li><a href={social_links?.twitter?.href}><i className="fa fa-twitter"></i></a></li>
+                                                {Object.values(social_links).map((link) => link?.href && (
+                                                    <li key={link.href}>
+                                                        <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.title}>
+                                                            <i className={`fa ${link.icon}`} aria-hidden="true"></i>
+                                                        </a>
+                                                    </li>
+                                                ))}
                                             </React.Fragment>
                                         )}
 
@@ -79,7 +82,7 @@ const FooterSection = () => {
                                         <ul>
                                             {footer_section?.about_links?.map((link, index) => (
                                                 <li key={index}>
-                                                    <a href={link.href} target="blank">{link.title}</a>
+                                                    <a href={link.href}>{link.title}</a>
                                                 </li>
                                             ))}
                                         </ul>
@@ -92,7 +95,7 @@ const FooterSection = () => {
                                     <div className="footer-menu">
                                         <h3>Contact</h3>
                                         <ul>
-                                            <li><a href={`callto:${footer_section?.contact_info?.phone}`}>{footer_section?.contact_info?.phone}</a></li>
+                                            <li><a href={`tel:${(footer_section?.contact_info?.phone ?? "").replace(/[^+\d]/g, "")}`}>{footer_section?.contact_info?.phone}</a></li>
                                             <li><a href={`mailto:${footer_section?.contact_info?.email}`}>{footer_section?.contact_info?.email}</a></li>
                                             <li>{footer_section?.contact_info?.address}</li>
                                         </ul>
@@ -104,7 +107,7 @@ const FooterSection = () => {
                     <hr className="hr_r"/>
                     <div className="row">
                         <div className="footer-copyright">
-                            <p>©<span id="year"></span> All rights reserved by siam-hossain</p>
+                            <p>© {new Date().getFullYear()} Shiam Hossain. All rights reserved.</p>
                         </div>
                     </div>
                 </div>

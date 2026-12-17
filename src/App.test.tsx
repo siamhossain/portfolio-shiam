@@ -1,9 +1,19 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+beforeAll(() => {
+  // Helpers normally provided by public/assets/js/portfolio.js
+  const w = window as any;
+  w.isDarkTheme = () => false;
+  w.toggleTheme = () => {};
+  w.populateThemeSwitcherIcon = () => {};
+  w.toggleSidebarMenu = () => {};
+  w.handleSkillTabButtonClick = () => {};
+  w.showFirstSkillTab = () => {};
+  w.initializePortfolioTabs = () => {};
+});
+
+test('renders the portfolio owner name', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getAllByText(/Shiam Hossain/i).length).toBeGreaterThan(0);
 });

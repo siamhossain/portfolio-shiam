@@ -90,4 +90,26 @@
   font-size: 15px;
 }
 
-/* Experience End *//*# sourceMappingURL=experience.css.map */
+/* Experience End */
+
+/* Phase 1 additions */
+.experience-section .experience-card-info .ex-highlights {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-family: "Inter-Regular";
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--description-color);
+}
+.experience-section .experience-card-info .ex-highlights li {
+  margin-bottom: 6px;
+}
+.experience-section .experience-card-info .ex-highlights li::marker {
+  color: #00cf5d;
+}
+@media only screen and (max-width: 500px) {
+  .experience-section .experience-card-info .ex-highlights {
+    font-size: 14px;
+  }
+}
+/*# sourceMappingURL=experience.css.map */
