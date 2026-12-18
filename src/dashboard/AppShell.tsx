@@ -23,7 +23,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r bg-sidebar lg:block">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 overflow-y-auto border-r bg-sidebar lg:block">
         <SidebarNav />
       </aside>
 
@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Menu aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent aria-describedby={undefined}>
+            <SheetContent aria-describedby={undefined} className="overflow-y-auto">
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <SidebarNav onNavigate={() => setMenuOpen(false)} />
             </SheetContent>

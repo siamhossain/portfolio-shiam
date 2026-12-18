@@ -33,3 +33,12 @@ describe("AppShell", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });
+
+describe("page titles", () => {
+  test("unknown routes are not labelled as the Overview", async () => {
+    const { titleFor } = await import("./nav");
+    expect(titleFor("/")).toBe("Overview");
+    expect(titleFor("/projects/")).toBe("Projects");
+    expect(titleFor("/nope")).toBe("Page not found");
+  });
+});

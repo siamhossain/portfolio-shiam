@@ -24,4 +24,4 @@ export const isActive = (pathname: string, href: string) => {
 };
 
 export const titleFor = (pathname: string) =>
-  navItems.find((item) => isActive(pathname, item.href))?.title ?? "Overview";
+  navItems.find((item) => isActive(pathname, item.href))?.title ?? "Page not found";

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { AppShell } from "@/dashboard/AppShell";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = localFont({
@@ -13,7 +14,6 @@ const inter = localFont({
   display: "swap",
 });
 
-const siteUrl = "https://shiam-hossain.vercel.app";
 const description =
   "Shiam Hossain — Full-Stack Developer (React, Next.js, TypeScript, Node.js) with 5+ years of experience building fast, accessible and well-tested web applications.";
 
