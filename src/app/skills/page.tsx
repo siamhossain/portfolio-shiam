@@ -12,13 +12,14 @@ export const metadata: Metadata = {
 export default function SkillsPage() {
   const categories = staticData.skills.data.categories;
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+    // Masonry columns: each card is only as tall as its skills, so short categories leave no gaps.
+    <div className="gap-4 md:columns-2 xl:columns-3">
       {categories.map((category) => (
         <SectionCard
           key={category.key}
           title={category.title}
           description={`${category.items.length} skills`}
-          className={category.items.length > 10 ? "md:col-span-2" : undefined}
+          className="mb-4 break-inside-avoid"
         >
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2">
             {category.items.map((skill) => (

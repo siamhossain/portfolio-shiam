@@ -17,7 +17,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col gap-6 p-5">
       <Link href="/" onClick={onNavigate} className="flex items-center gap-3 rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-        <img src="/images/shiam.jpg" alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-primary" />
+        <img src="/images/shiam-avatar.jpg" alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-primary" />
         <div className="min-w-0">
           <p className="truncate font-semibold">{intro.title}</p>
           <p className="truncate text-sm text-muted-foreground">{intro.designations[0]}</p>

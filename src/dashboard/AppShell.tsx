@@ -6,9 +6,10 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/ui/sheet";
-import { titleFor } from "./nav";
+import { pageFor, titleFor } from "./nav";
 import { SidebarNav } from "./SidebarNav";
 import { ThemeToggle } from "./ThemeToggle";
+import { TopbarInfo } from "./TopbarInfo";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -41,9 +42,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </SheetContent>
           </Sheet>
 
-          <h1 className="text-lg font-semibold">{titleFor(pathname)}</h1>
+          <div className="min-w-0">
+            <h1 className="truncate text-lg leading-tight font-semibold">{titleFor(pathname)}</h1>
+            {pageFor(pathname) && (
+              <p className="hidden truncate text-xs text-muted-foreground sm:block">{pageFor(pathname)!.description}</p>
+            )}
+          </div>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="mx-auto">
+            <TopbarInfo />
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle />
             <Button asChild>
               <Link href="/contact">Hire me</Link>

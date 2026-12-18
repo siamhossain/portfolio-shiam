@@ -42,3 +42,14 @@ describe("page titles", () => {
     expect(titleFor("/nope")).toBe("Page not found");
   });
 });
+
+describe("top bar", () => {
+  test("shows the page description and copies the email", async () => {
+    const user = userEvent.setup();
+    render(<AppShell>content</AppShell>);
+    expect(screen.getByText(/filter by category or tech/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /@/ }));
+    expect(await navigator.clipboard.readText()).toMatch(/@/);
+    expect(screen.getByText("Email copied")).toBeInTheDocument();
+  });
+});
