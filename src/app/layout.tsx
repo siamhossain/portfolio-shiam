@@ -1,9 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "font-awesome/css/font-awesome.min.css";
-import "../Static/StyleSheets/fonts.css";
-import "../Static/StyleSheets/theme.css";
-import "../Static/StyleSheets/global.css";
+import localFont from "next/font/local";
+import { AppShell } from "@/dashboard/AppShell";
+import "./globals.css";
+
+const inter = localFont({
+  src: [
+    { path: "../Static/fonts/Inter/Inter-Regular.ttf", weight: "400" },
+    { path: "../Static/fonts/Inter/Inter-SemiBold.ttf", weight: "600" },
+    { path: "../Static/fonts/Inter/Inter-Bold.ttf", weight: "700" },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 const siteUrl = "https://shiam-hossain.vercel.app";
 const description =
@@ -11,10 +19,12 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Shiam Hossain — Full-Stack Developer | React & Next.js",
+  title: {
+    default: "Shiam Hossain — Full-Stack Developer | React & Next.js",
+    template: "%s · Shiam Hossain",
+  },
   description,
   authors: [{ name: "Shiam Hossain" }],
-  alternates: { canonical: "/" },
   manifest: "/manifest.json",
   icons: { icon: "/favicon.ico", apple: "/logo192.png" },
   openGraph: {
@@ -36,11 +46,13 @@ const themeScript = `try{if(localStorage.getItem('dark_theme')==='1'){document.d
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The theme script may add class="dark" before React hydrates.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

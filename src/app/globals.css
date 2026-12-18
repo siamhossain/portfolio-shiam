@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Theme follows <html class="dark">, set before paint by the script in layout.tsx. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.98 0.003 150);
+  --foreground: oklch(0.2 0.015 160);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  /* Brand green #00cf5d. Dark text on it: white on this green fails contrast. */
+  --primary: #00cf5d;
+  --primary-foreground: oklch(0.2 0.04 155);
+  /* Green readable as text on light surfaces. */
+  --brand-ink: oklch(0.52 0.15 152);
+  --secondary: oklch(0.955 0.008 150);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.008 150);
+  --muted-foreground: oklch(0.48 0.015 160);
+  --accent: oklch(0.95 0.035 152);
+  --accent-foreground: oklch(0.3 0.06 155);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.91 0.008 150);
+  --input: oklch(0.91 0.008 150);
+  --ring: #00cf5d;
+  --sidebar: oklch(1 0 0);
+}
+
+.dark {
+  --background: oklch(0.155 0.008 160);
+  --foreground: oklch(0.96 0.005 150);
+  --card: oklch(0.2 0.01 160);
+  --popover: oklch(0.2 0.01 160);
+  --brand-ink: #00cf5d;
+  --secondary: oklch(0.26 0.012 160);
+  --muted: oklch(0.26 0.012 160);
+  --muted-foreground: oklch(0.7 0.012 155);
+  --accent: oklch(0.28 0.05 155);
+  --accent-foreground: oklch(0.92 0.06 152);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --sidebar: oklch(0.18 0.009 160);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-ink: var(--brand-ink);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

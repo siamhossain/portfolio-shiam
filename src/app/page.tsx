@@ -1,5 +1,5 @@
-import Home from "../views/Home/Home";
+import { PagePlaceholder } from "@/dashboard/PagePlaceholder";
 
 export default function Page() {
-  return <Home />;
+  return <PagePlaceholder title="Overview" />;
 }
