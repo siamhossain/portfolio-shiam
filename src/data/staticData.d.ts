@@ -1,25 +1,20 @@
-export interface LinkItem {
-    href?: string,
-    title?: string,
-}
-
 export interface SocialLink {
     title?: string,
     href?: string,
-    /** Font Awesome 4 class, e.g. "fa-github" */
-    icon?: string,
 }
+
+export type SkillSymbol =
+    | "Box" | "ArrowLeftRight" | "KeyRound" | "Lock" | "Users" | "SquareCheck"
+    | "Plug" | "MessageSquare" | "Star" | "Terminal" | "Code" | "LayoutGrid";
 
 export interface SkillItem {
     title: string,
-    color?: string,
     /** Brand logo image path */
     icon?: string,
-    /** Font Awesome 4 class used when there is no brand logo */
-    fa?: string,
+    /** Lucide icon used when there is no brand logo */
+    symbol?: SkillSymbol,
     /** Invert the logo in dark mode (for black logos) */
     invert?: boolean,
-    progress?: string,
 }
 
 export interface ProjectItem {
@@ -32,9 +27,6 @@ export interface ProjectItem {
 }
 
 export interface StaticData {
-    header_section: {
-        logo_letter: string,
-    },
     short_introduction: {
         name: string,
         title: string,
@@ -67,8 +59,6 @@ export interface StaticData {
             year: string,
             degree_title: string,
             institution: string,
-            icon: string | null,
-            color: string,
         }[],
     },
     experience_section: {
@@ -80,16 +70,6 @@ export interface StaticData {
             designation?: string,
             highlights?: string[],
             logo?: string
-        }[],
-    },
-    service_section: {
-        section_title: string,
-        sub_title: string,
-        data: {
-            icon: string,
-            title: string,
-            description: string,
-            button?: LinkItem,
         }[],
     },
     portfolio_section: {
@@ -114,24 +94,6 @@ export interface StaticData {
         phone: string[],
         email: string[],
         location: string[],
-    },
-
-    footer_section: {
-        topCard?: {
-            title?: string,
-            subtitle?: string,
-            hireButton?: LinkItem,
-        },
-        logo_letter?: string,
-        description?: string,
-        service_links?: LinkItem[],
-        about_links?: LinkItem[],
-        contact_info?: {
-            phone?: string,
-            email?: string,
-            address?: string,
-        },
-        showSocialIcons?: boolean,
     },
 
     social_links: {

@@ -1,8 +1,6 @@
 
 import { StaticData } from './staticData.d';
 
-const AppDevelopment = "/icons/App-Development.png";
-const WebDevelopment = "/icons/Web-Development.png";
 const eDorpon = "/images/logos/eDorpon.jpg";
 const joomShaper = "/images/logos/joomShaper.png";
 const radiusTheme = "/images/logos/radiusTheme.png";
@@ -42,25 +40,21 @@ const zustandIcon = "/images/skills/zustand-original.svg";
 /*
  * Skill item fields:
  *  - icon:   image path (brand logo)
- *  - fa:     Font Awesome 4 class used when there is no brand logo
+ *  - symbol: Lucide icon name used when there is no brand logo (see SkillIcon.tsx)
  *  - invert: true for black logos so they stay visible in dark mode
  */
 const staticData: StaticData = {
-
-    header_section: {
-        logo_letter: "S",
-    },
 
     short_introduction: {
         name: "Hello! I'm",
         title: "Shiam Hossain",
         designations: ["Full-Stack Developer", "React & Next.js", "Frontend Engineer"],
-        // Badge above the name. Set to "" to hide it.
+        // Badge in the sidebar. Set to "" to hide it.
         open_to_work: "Open to work · Full-time & Remote",
         sub_title: "I build fast, accessible React and Next.js applications — from reusable component libraries to secure, well-tested full-stack products. 5+ years of shipping commercial software.",
     },
 
-    // Numbers shown in the strip under the hero. Edit or remove freely.
+    // Numbers shown as stat tiles on the Overview page. Edit or remove freely.
     stats_section: [
         { value: "5+", label: "Years of experience" },
         { value: "10+", label: "Commercial products shipped" },
@@ -82,20 +76,20 @@ const staticData: StaticData = {
                     initial: true,
                     title: "Frontend",
                     items: [
-                        { color: "light-purple", icon: javascriptIcon, title: "JavaScript (ES6+)" },
-                        { color: "light-purple", icon: typescriptIcon, title: "TypeScript" },
-                        { color: "light-purple", icon: reactIcon, title: "React" },
-                        { color: "light-purple", icon: nextjsIcon, invert: true, title: "Next.js" },
-                        { color: "light-purple", icon: zustandIcon, title: "Zustand" },
-                        { color: "light-purple", icon: reactIcon, title: "Context API" },
-                        { color: "light-purple", icon: html5Icon, title: "HTML5" },
-                        { color: "light-purple", icon: css3Icon, title: "CSS3" },
-                        { color: "light-purple", icon: sassIcon, title: "SCSS" },
-                        { color: "light-purple", icon: tailwindIcon, title: "Tailwind CSS" },
-                        { color: "light-purple", fa: "fa-cube", title: "Shadcn UI" },
-                        { color: "light-purple", icon: materialuiIcon, title: "Material UI" },
-                        { color: "light-purple", icon: antdesignIcon, title: "Ant Design" },
-                        { color: "light-purple", icon: bootstrapIcon, title: "Bootstrap" },
+                        { icon: javascriptIcon, title: "JavaScript (ES6+)" },
+                        { icon: typescriptIcon, title: "TypeScript" },
+                        { icon: reactIcon, title: "React" },
+                        { icon: nextjsIcon, invert: true, title: "Next.js" },
+                        { icon: zustandIcon, title: "Zustand" },
+                        { icon: reactIcon, title: "Context API" },
+                        { icon: html5Icon, title: "HTML5" },
+                        { icon: css3Icon, title: "CSS3" },
+                        { icon: sassIcon, title: "SCSS" },
+                        { icon: tailwindIcon, title: "Tailwind CSS" },
+                        { symbol: "Box", title: "Shadcn UI" },
+                        { icon: materialuiIcon, title: "Material UI" },
+                        { icon: antdesignIcon, title: "Ant Design" },
+                        { icon: bootstrapIcon, title: "Bootstrap" },
                     ],
                 },
                 {
@@ -103,13 +97,13 @@ const staticData: StaticData = {
                     initial: false,
                     title: "Backend",
                     items: [
-                        { color: "light-purple", icon: nodejsIcon, title: "Node.js" },
-                        { color: "light-purple", icon: expressIcon, invert: true, title: "Express.js" },
-                        { color: "light-purple", icon: phpIcon, title: "PHP" },
-                        { color: "light-purple", fa: "fa-exchange", title: "REST APIs" },
-                        { color: "light-purple", fa: "fa-key", title: "JWT" },
-                        { color: "light-purple", fa: "fa-lock", title: "Auth.js" },
-                        { color: "light-purple", fa: "fa-users", title: "Role-Based Access Control" },
+                        { icon: nodejsIcon, title: "Node.js" },
+                        { icon: expressIcon, invert: true, title: "Express.js" },
+                        { icon: phpIcon, title: "PHP" },
+                        { symbol: "ArrowLeftRight", title: "REST APIs" },
+                        { symbol: "KeyRound", title: "JWT" },
+                        { symbol: "Lock", title: "Auth.js" },
+                        { symbol: "Users", title: "Role-Based Access Control" },
                     ],
                 },
                 {
@@ -117,11 +111,11 @@ const staticData: StaticData = {
                     initial: false,
                     title: "Database",
                     items: [
-                        { color: "light-purple", icon: postgresqlIcon, title: "PostgreSQL" },
-                        { color: "light-purple", icon: prismaIcon, invert: true, title: "Prisma ORM" },
-                        { color: "light-purple", icon: mongodbIcon, title: "MongoDB" },
-                        { color: "light-purple", icon: mysqlIcon, title: "MySQL" },
-                        { color: "light-purple", icon: firebaseIcon, title: "Firebase" },
+                        { icon: postgresqlIcon, title: "PostgreSQL" },
+                        { icon: prismaIcon, invert: true, title: "Prisma ORM" },
+                        { icon: mongodbIcon, title: "MongoDB" },
+                        { icon: mysqlIcon, title: "MySQL" },
+                        { icon: firebaseIcon, title: "Firebase" },
                     ],
                 },
                 {
@@ -129,9 +123,9 @@ const staticData: StaticData = {
                     initial: false,
                     title: "Testing",
                     items: [
-                        { color: "light-purple", icon: vitestIcon, title: "Vitest" },
-                        { color: "light-purple", fa: "fa-check-square-o", title: "React Testing Library" },
-                        { color: "light-purple", fa: "fa-plug", title: "MSW (Mock Service Worker)" },
+                        { icon: vitestIcon, title: "Vitest" },
+                        { symbol: "SquareCheck", title: "React Testing Library" },
+                        { symbol: "Plug", title: "MSW (Mock Service Worker)" },
                     ],
                 },
                 {
@@ -139,16 +133,16 @@ const staticData: StaticData = {
                     initial: false,
                     title: "AI & Tools",
                     items: [
-                        { color: "light-purple", fa: "fa-commenting", title: "OpenAI API" },
-                        { color: "light-purple", fa: "fa-star", title: "Gemini API" },
-                        { color: "light-purple", fa: "fa-terminal", title: "Prompt Engineering" },
-                        { color: "light-purple", fa: "fa-code", title: "Claude Code" },
-                        { color: "light-purple", icon: gitIcon, title: "Git" },
-                        { color: "light-purple", icon: githubIcon, invert: true, title: "GitHub" },
-                        { color: "light-purple", icon: viteIcon, title: "Vite" },
-                        { color: "light-purple", icon: postmanIcon, title: "Postman" },
-                        { color: "light-purple", icon: figmaIcon, title: "Figma" },
-                        { color: "light-purple", icon: vercelIcon, invert: true, title: "Vercel" },
+                        { symbol: "MessageSquare", title: "OpenAI API" },
+                        { symbol: "Star", title: "Gemini API" },
+                        { symbol: "Terminal", title: "Prompt Engineering" },
+                        { symbol: "Code", title: "Claude Code" },
+                        { icon: gitIcon, title: "Git" },
+                        { icon: githubIcon, invert: true, title: "GitHub" },
+                        { icon: viteIcon, title: "Vite" },
+                        { icon: postmanIcon, title: "Postman" },
+                        { icon: figmaIcon, title: "Figma" },
+                        { icon: vercelIcon, invert: true, title: "Vercel" },
                     ],
                 },
                 {
@@ -156,9 +150,9 @@ const staticData: StaticData = {
                     initial: false,
                     title: "CMS",
                     items: [
-                        { color: "light-purple", icon: wordpressIcon, title: "WordPress" },
-                        { color: "light-purple", icon: woocommerceIcon, title: "WooCommerce" },
-                        { color: "light-purple", fa: "fa-th-large", title: "Elementor" },
+                        { icon: wordpressIcon, title: "WordPress" },
+                        { icon: woocommerceIcon, title: "WooCommerce" },
+                        { symbol: "LayoutGrid", title: "Elementor" },
                     ],
                 },
             ],
@@ -172,15 +166,11 @@ const staticData: StaticData = {
                 year: "February 2013 - March 2017",
                 degree_title: "BSc. in Computer Science and Engineering",
                 institution: "City University (Bangladesh)",
-                icon: null,
-                color: "light-green",
             },
             {
                 year: "July 2015 - October 2015",
                 degree_title: "Training on Mobile Application Development",
                 institution: "Basis Institute of Technology and Management (BITM)",
-                icon: null,
-                color: "light-blue",
             },
         ],
     },
@@ -224,49 +214,6 @@ const staticData: StaticData = {
                 logo: joomShaper,
             },
         ],
-    },
-
-    service_section: {
-        section_title: "My Services",
-        sub_title: "From pixel-perfect interfaces to complete, tested web applications — here is how I can help your team or product.",
-        data: [
-            {
-                icon: WebDevelopment,
-                title: "Frontend Development",
-                description: "Responsive, accessible React and Next.js interfaces built from Figma, with reusable component libraries.",
-                button: {
-                    title: "Let's Talk",
-                    href: "#contact",
-                },
-            },
-            {
-                icon: AppDevelopment,
-                title: "Full-Stack Web Apps",
-                description: "Next.js and Node.js applications with PostgreSQL or MongoDB, REST APIs, authentication and role-based access.",
-                button: {
-                    title: "Let's Talk",
-                    href: "#contact",
-                },
-            },
-            {
-                icon: WebDevelopment,
-                title: "WordPress & WooCommerce",
-                description: "Custom themes, WooCommerce stores and Elementor add-ons, built to marketplace quality standards.",
-                button: {
-                    title: "Let's Talk",
-                    href: "#contact",
-                },
-            },
-            {
-                icon: AppDevelopment,
-                title: "AI Integration",
-                description: "AI assistants and features using the OpenAI and Gemini APIs, with function calling and reliable, deterministic logic.",
-                button: {
-                    title: "Let's Talk",
-                    href: "#contact",
-                },
-            },
-        ]
     },
 
     portfolio_section: {
@@ -628,54 +575,18 @@ const staticData: StaticData = {
         ],
     },
 
-    footer_section: {
-        topCard: {
-            title: "Let's Make Something Together",
-            subtitle: "Start a Conversation",
-            hireButton: {
-                title: "Hire Me Now",
-                href: "#contact",
-            },
-        },
-        logo_letter: "S",
-        description: "Hi, I'm Shiam Hossain, a full-stack developer building fast, reliable web applications with React, Next.js and Node.js. Let's bring your ideas to life.",
-
-        service_links: [
-            { href: "#about", title: "About" },
-            { href: "#experience", title: "Experience" },
-            { href: "#skills", title: "Skills" },
-            { href: "#portfolio", title: "Portfolio" },
-            { href: "#contact", title: "Contact" },
-        ],
-        about_links: [
-            { href: "#services", title: "Frontend Development" },
-            { href: "#services", title: "Full-Stack Web Apps" },
-            { href: "#services", title: "WordPress & WooCommerce" },
-            { href: "#services", title: "AI Integration" },
-        ],
-        contact_info: {
-            phone: "(+88) 01521 205615",
-            email: "shiamhossain1995@gmail.com",
-            address: "Dhaka, Bangladesh",
-        },
-        showSocialIcons: true,
-    },
-
     social_links: {
         linkedin: {
             title: "LinkedIn",
             href: "https://www.linkedin.com/in/shiam-hossain/",
-            icon: "fa-linkedin",
         },
         github: {
             title: "GitHub",
             href: "https://github.com/siamhossain",
-            icon: "fa-github",
         },
         facebook: {
             title: "Facebook",
             href: "https://www.facebook.com/siam.cse",
-            icon: "fa-facebook-f",
         },
         // No Twitter / X account — add it back here if you create one.
     },

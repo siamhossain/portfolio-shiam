@@ -9,6 +9,8 @@ import { TopSkills } from "@/dashboard/overview/TopSkills";
 import { staticData } from "@/data/staticData";
 import { getGitHubStats, usernameFromUrl } from "@/lib/github";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default async function OverviewPage() {
   const githubUrl = staticData.social_links.github?.href ?? "https://github.com";
   const username = usernameFromUrl(githubUrl);
