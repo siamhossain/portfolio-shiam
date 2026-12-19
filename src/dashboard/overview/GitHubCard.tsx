@@ -1,5 +1,7 @@
+import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import { SectionCard } from "@/dashboard/SectionCard";
 import type { GitHubStats } from "@/lib/github";
+import { Button } from "@/ui/button";
 
 const dateFormat = new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -53,24 +55,41 @@ export function GitHubCard({ stats, profileUrl, className }: { stats: GitHubStat
       )}
       </div>
 
-      {stats.recent.length > 0 && (
-        <div>
-          <h3 className="mb-2 text-sm font-medium">Recently pushed</h3>
-          <ul className="flex flex-col gap-3">
-            {stats.recent.map((repo) => (
-              <li key={repo.name} className="flex flex-col text-sm">
-                <a href={repo.url} target="_blank" rel="noreferrer" className="font-medium text-brand-ink hover:underline">
-                  {repo.name}
-                </a>
-                {repo.description && <span className="line-clamp-2 text-muted-foreground">{repo.description}</span>}
-                <span className="text-xs text-muted-foreground">
-                  {[repo.language, dateFormat.format(new Date(repo.pushedAt))].filter(Boolean).join(" · ")}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <div className="flex flex-col gap-2">
+        {stats.recent.length > 0 && (
+          <>
+            <h3 className="text-sm font-medium">Recently pushed</h3>
+            <ul className="flex flex-col gap-1.5">
+              {stats.recent.map((repo) => (
+                <li key={repo.name}>
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 rounded-lg border px-3 py-2 text-sm transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  >
+                    <FolderGit2 className="size-4 shrink-0 text-brand-ink" aria-hidden="true" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium">{repo.name}</span>
+                      {repo.description && <span className="block truncate text-xs text-muted-foreground">{repo.description}</span>}
+                    </span>
+                    <span className="shrink-0 text-right text-xs text-muted-foreground">
+                      {repo.language && <span className="block">{repo.language}</span>}
+                      <span className="block tabular-nums">{dateFormat.format(new Date(repo.pushedAt))}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <Button variant="outline" size="sm" className="mt-auto" asChild>
+          <a href={`${stats.profileUrl}?tab=repositories`} target="_blank" rel="noreferrer">
+            View all {stats.publicRepos} repositories
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </Button>
+      </div>
     </SectionCard>
   );
 }

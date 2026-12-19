@@ -61,7 +61,7 @@ export function summarise(
 
   const recent = [...repos]
     .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
-    .slice(0, 3)
+    .slice(0, 4)
     .map((r) => ({ name: r.name, url: r.html_url, description: r.description, language: r.language, pushedAt: r.pushed_at }));
 
   return {

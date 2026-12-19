@@ -23,7 +23,7 @@ describe("GitHub stats", () => {
       { name: "TypeScript", repos: 2 },
       { name: "JavaScript", repos: 1 },
     ]);
-    expect(stats.recent.map((r) => r.name)).toEqual(["b", "c", "a"]);
+    expect(stats.recent.map((r) => r.name)).toEqual(["b", "c", "a", "d"]); // newest 4
   });
 
   test("returns null instead of failing the build when the API errors", async () => {
