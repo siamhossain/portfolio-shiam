@@ -203,7 +203,7 @@ export function ProjectsExplorer() {
                     "bg-primary text-primary-foreground hover:bg-primary/90",
                 )}
               >
-                {name} <span className="opacity-60">{count}</span>
+                {name} <span className="tech-count opacity-60">{count}</span>
               </button>
             ))}
           {techCounts.length > TECH_SHOWN && (
