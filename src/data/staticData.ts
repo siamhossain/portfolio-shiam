@@ -6,6 +6,9 @@ const radiusTheme = "/images/logos/radiusTheme.png";
 const foodymatImg = "/images/projects/foodymat.jpg";
 const jobsphereImg = "/images/projects/jobsphere.jpg";
 const peopleosImg = "/images/projects/peopleos.jpg";
+const smartOrderBuilderImg = "/images/projects/smart-order-builder.jpg";
+const insuretiImg = "/images/projects/insureti.jpg";
+const reactEcommerceImg = "/images/projects/react-e-commerce.jpg";
 const antdesignIcon = "/images/skills/antdesign-original.svg";
 const bootstrapIcon = "/images/skills/bootstrap-original.svg";
 const css3Icon = "/images/skills/css3-original.svg";
@@ -231,6 +234,7 @@ const staticData: StaticData = {
           items: [
             {
               name: "Smart Order Builder",
+              image: smartOrderBuilderImg,
               description:
                 "Rules engine, stock and pricing system with an AI sales assistant. Handles promotions, coupons and VAT with integer arithmetic, shared stock with timed reservations and idempotent cart updates — backed by 110 Vitest/RTL tests. The Gemini assistant uses function calling so prices always come from deterministic code.",
               githubLink: "https://github.com/siamhossain/smart-order-builder",
@@ -301,6 +305,7 @@ const staticData: StaticData = {
           items: [
             {
               name: "Insureti",
+              image: insuretiImg,
               description:
                 "Insureti is a comprehensive, responsive WordPress theme developed for the insurance industry (RadiusTheme).",
               portfolioLink:
@@ -314,6 +319,7 @@ const staticData: StaticData = {
             },
             {
               name: "React E-Commerce",
+              image: reactEcommerceImg,
               description:
                 "React e-commerce website with the ability to add products to the cart, view products and detail information for each product.",
               githubLink: "https://github.com/siamhossain/react-e-commerce",
