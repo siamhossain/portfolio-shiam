@@ -63,7 +63,7 @@ const staticData: StaticData = {
   // Numbers shown as stat tiles on the Overview page. Edit or remove freely.
   stats_section: [
     { value: "5+", label: "Years of experience" },
-    { value: "10+", label: "Commercial products" },
+    { value: "2, 10+", label: "Products shipped, contributed to" },
     { value: "3", label: "Full-stack apps live" },
     { value: "110", label: "Automated tests in one project" },
   ],
@@ -71,7 +71,7 @@ const staticData: StaticData = {
   about_section: {
     section_title: "About Me",
     description:
-      "I'm Shiam Hossain, a Full-Stack Developer from Dhaka, Bangladesh with 5+ years of professional experience. I started as a frontend engineer and spent over three years at RadiusTheme turning Figma designs into responsive React interfaces, building a reusable component library shared across products, and contributing to 10+ commercial WordPress products sold on Envato Marketplace.<br><br>Today I work across the whole stack with TypeScript, React, Next.js, Node.js, PostgreSQL and Prisma — designing schemas and REST APIs, implementing authentication with role-based access control, and backing business logic with automated tests (Vitest, React Testing Library, MSW). I also build AI-powered features with the OpenAI and Gemini APIs, keeping critical logic deterministic and testable.<br><br>I care about clean, maintainable code, performance and accessibility — and about shipping features on schedule together with designers and backend teams.",
+      "I'm Shiam Hossain, a Full-Stack Developer from Dhaka, Bangladesh with 5+ years of professional experience. I started as a frontend engineer and spent over three years at RadiusTheme turning Figma designs into responsive React interfaces and building a reusable component library shared across products. There I developed four commercial Envato products from scratch, two of which are published on Envato Marketplace, and contributed to 10+ more of the company's products through theme upgrades, compatibility updates and new features.<br><br>Today I work across the whole stack with TypeScript, React, Next.js, Node.js, PostgreSQL and Prisma — designing schemas and REST APIs, implementing authentication with role-based access control, and backing business logic with automated tests (Vitest, React Testing Library, MSW). I also build AI-powered features with the OpenAI and Gemini APIs, keeping critical logic deterministic and testable.<br><br>I care about clean, maintainable code, performance and accessibility — and about shipping features on schedule together with designers and backend teams.",
   },
 
   skills: {
